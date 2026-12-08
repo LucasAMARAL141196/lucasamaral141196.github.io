@@ -3,78 +3,93 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfólio de Lucas Amaral, estudante de Análise e Desenvolvimento de Sistemas. Projetos em Python, HTML, CSS e JavaScript.">
-  <title>Lucas Amaral | Portfólio</title>
+  <meta name="description" content="Portfólio e currículo de Lucas Amaral, estudante do 4º período de Análise e Desenvolvimento de Sistemas. Python, JavaScript, C# e .NET.">
+  <title>Lucas Amaral | Portfólio e currículo</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💻%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --ink: #01080E;
-      --navy: #041832;
-      --blue: #1875E8;
-      --mint: #00F4BF;
-      --text: #E8EEF7;
-      --muted: #94A7C2;
-      --line: rgba(24, 117, 232, .35);
+      --ink: #01080E; --navy: #041832; --blue: #1875E8; --mint: #00F4BF;
+      --text: #E8EEF7; --muted: #94A7C2; --line: rgba(24, 117, 232, .35);
+      --panel: rgba(255, 255, 255, .05);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Inter', system-ui, sans-serif;
-      color: var(--text);
-      line-height: 1.6;
-      background: linear-gradient(180deg, var(--ink) 0%, var(--navy) 45%, var(--ink) 100%) fixed;
-      min-height: 100vh;
-    }
+    body { font-family: 'Inter', system-ui, sans-serif; color: var(--text); line-height: 1.6;
+      background: linear-gradient(180deg, var(--ink) 0%, var(--navy) 45%, var(--ink) 100%) fixed; min-height: 100vh; }
     a { color: inherit; }
     :focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; border-radius: 4px; }
     .wrap { max-width: 960px; margin: 0 auto; padding: 0 1.5rem; }
+    ul { list-style: none; }
 
     nav { padding: 1.5rem 0; }
     nav .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
     .brand { font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 1.25rem; text-decoration: none; }
-    nav ul { display: flex; gap: 1.5rem; list-style: none; }
+    nav ul { display: flex; gap: 1.5rem; flex-wrap: wrap; }
     nav ul a { color: var(--muted); text-decoration: none; }
     nav ul a:hover { color: var(--mint); }
 
-    .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 3rem; align-items: center; padding: 4rem 0 5rem; }
+    .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 3rem; align-items: center; padding: 3.5rem 0 4.5rem; }
     h1 { font-family: 'Chakra Petch', sans-serif; font-size: clamp(2.6rem, 7vw, 4.5rem); line-height: 1.05; margin-bottom: 1.25rem; }
-    .hero p { color: var(--muted); font-size: 1.15rem; max-width: 34rem; margin-bottom: 2rem; }
+    .hero p { color: var(--muted); font-size: 1.15rem; max-width: 34rem; margin-bottom: 1.5rem; }
+    .status { display: inline-block; border: 1px solid var(--mint); color: var(--mint); border-radius: 999px; padding: .25rem .9rem; font-size: .9rem; margin-bottom: 1.5rem; }
     .btns { display: flex; gap: 1rem; flex-wrap: wrap; }
-    .btn { display: inline-block; padding: .85rem 1.5rem; border-radius: 12px; font-weight: 600; text-decoration: none; }
+    .btn { display: inline-block; padding: .85rem 1.5rem; border-radius: 12px; font-weight: 600; text-decoration: none; font: inherit; font-weight: 600; cursor: pointer; background: none; color: inherit; border: 0; }
     .btn--primary { background: var(--blue); box-shadow: 0 0 24px rgba(24, 117, 232, .45); }
     .btn--ghost { border: 1px solid var(--mint); color: var(--mint); }
     .btn:hover { filter: brightness(1.15); }
 
-    .code { background: rgba(255, 255, 255, .05); border: 1px solid var(--line); border-radius: 16px; padding: 1.5rem; overflow-x: auto; font-family: ui-monospace, Consolas, monospace; font-size: .95rem; line-height: 1.7; }
-    .code .k { color: var(--mint); }
-    .code .s { color: #8DB8FF; }
-    .code .c { color: var(--muted); }
+    .code { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 1.5rem; overflow-x: auto;
+      font-family: ui-monospace, Consolas, monospace; font-size: .92rem; line-height: 1.7; }
+    .code .s { color: #8DB8FF; } .code .c { color: var(--muted); } .code .n { color: var(--mint); }
 
     section { padding: 3rem 0; border-top: 1px solid var(--line); }
     h2 { font-family: 'Chakra Petch', sans-serif; font-size: 2rem; margin-bottom: 1.5rem; }
-    .about p { max-width: 40rem; color: var(--muted); font-size: 1.1rem; }
-    .about p + p { margin-top: 1rem; }
+    h3 { font-family: 'Chakra Petch', sans-serif; }
+    .lead { max-width: 40rem; color: var(--muted); font-size: 1.1rem; }
+    .lead + .lead { margin-top: 1rem; }
 
-    .project { display: grid; grid-template-columns: 1fr auto; gap: 1rem 2rem; align-items: center; padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
-    .project:first-of-type { padding-top: 0; }
-    .project h3 { font-family: 'Chakra Petch', sans-serif; font-size: 1.35rem; margin-bottom: .25rem; }
-    .project p { color: var(--muted); max-width: 36rem; }
+    .groups { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2.5rem; }
+    .groups h3 { font-size: 1.15rem; margin-bottom: .25rem; }
+    .groups p { color: var(--muted); font-size: .95rem; margin-bottom: 1rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .tags li { border: 1px solid var(--blue); border-radius: 10px; padding: .4rem .9rem; background: var(--panel); }
+    .tags--now li { border-color: var(--mint); color: var(--mint); }
+    .shows h3 { font-size: 1.15rem; margin-bottom: 1rem; }
+    .shows ul { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem 2rem; }
+    .shows li { color: var(--muted); }
+    .shows li strong { color: var(--text); display: block; font-weight: 600; }
+
+    .project, .edu { display: grid; grid-template-columns: 1fr auto; gap: 1rem 2rem; align-items: center; padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
+    .project:first-of-type, .edu:first-of-type { padding-top: 0; }
+    .project h3, .edu h3 { font-size: 1.35rem; margin-bottom: .25rem; }
+    .project p, .edu p { color: var(--muted); max-width: 36rem; }
     .project small { display: block; margin-top: .5rem; color: var(--mint); font-size: .85rem; }
+    .edu .when { color: var(--mint); white-space: nowrap; }
     .links { display: flex; gap: .75rem; }
     .links a { padding: .55rem 1.1rem; border-radius: 10px; border: 1px solid var(--blue); text-decoration: none; font-size: .95rem; white-space: nowrap; }
     .links a.demo { background: var(--blue); }
     .links a:hover { border-color: var(--mint); }
 
-    .contact ul { list-style: none; display: grid; gap: .75rem; font-size: 1.1rem; }
+    .contact ul { display: grid; gap: .75rem; font-size: 1.1rem; }
     .contact a { color: var(--mint); }
     footer { padding: 2.5rem 0; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); }
 
     @media (max-width: 760px) {
       .hero { grid-template-columns: 1fr; gap: 2rem; padding: 2rem 0 3rem; }
-      .project { grid-template-columns: 1fr; }
+      .project, .edu, .groups, .shows ul { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      :root { --ink: #fff; --navy: #fff; --text: #111; --muted: #444; --line: #bbb; --blue: #1252a8; --mint: #0a6b57; --panel: #f4f6f9; }
+      body { background: #fff; font-size: 11pt; }
+      nav, .btns, .links { display: none; }
+      .hero { padding: 1rem 0; grid-template-columns: 1fr; }
+      section { padding: 1.25rem 0; break-inside: avoid; }
+      .project, .edu { break-inside: avoid; grid-template-columns: 1fr; }
+      .project::after { content: attr(data-link); color: #444; font-size: 9pt; }
     }
   </style>
 </head>
@@ -84,7 +99,9 @@
       <a class="brand" href="#inicio">Lucas Amaral</a>
       <ul>
         <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#habilidades">Habilidades</a></li>
         <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#formacao">Formação</a></li>
         <li><a href="#contato">Contato</a></li>
       </ul>
     </div>
@@ -93,35 +110,80 @@
   <main class="wrap" id="inicio">
     <div class="hero">
       <div>
+        <span class="status">Estudando C# e .NET agora</span>
         <h1>Olá, sou o Lucas.</h1>
-        <p>Estudante de Análise e Desenvolvimento de Sistemas. Aprendo programação construindo jogos e ferramentas pequenas, do terminal ao navegador.</p>
+        <p>Estudante do 4º período de Análise e Desenvolvimento de Sistemas. Já construí jogos e ferramentas em Python e JavaScript, e agora estou aprendendo C# e .NET.</p>
         <div class="btns">
           <a class="btn btn--primary" href="#projetos">Ver projetos</a>
           <a class="btn btn--ghost" href="https://github.com/LucasAMARAL141196" target="_blank" rel="noopener">Ver GitHub</a>
+          <button class="btn btn--ghost" type="button" onclick="window.print()">Salvar em PDF</button>
         </div>
       </div>
-      <pre class="code" aria-label="Resumo das tecnologias"><code><span class="c"># quem sou eu, em Python</span>
+      <pre class="code" aria-label="Resumo em formato de código Python"><code><span class="c"># quem sou eu, em Python</span>
 estudante = {
   <span class="s">"nome"</span>: <span class="s">"Lucas Amaral"</span>,
   <span class="s">"curso"</span>: <span class="s">"ADS"</span>,
-  <span class="s">"tecnologias"</span>: [
-    <span class="s">"Python"</span>, <span class="s">"HTML"</span>,
-    <span class="s">"CSS"</span>, <span class="s">"JavaScript"</span>,
-    <span class="s">"Git e GitHub"</span>
-  ]
+  <span class="s">"periodo"</span>: <span class="n">4</span>,
+  <span class="s">"uso_nos_projetos"</span>: [
+    <span class="s">"Python"</span>, <span class="s">"HTML"</span>, <span class="s">"CSS"</span>,
+    <span class="s">"JavaScript"</span>, <span class="s">"Git"</span>
+  ],
+  <span class="s">"estudando"</span>: [<span class="s">"C#"</span>, <span class="s">".NET"</span>]
 }</code></pre>
     </div>
 
-    <section class="about" id="sobre">
+    <section id="sobre">
       <h2>Sobre</h2>
-      <p>Estou no curso de Análise e Desenvolvimento de Sistemas e comecei pelos fundamentos: lógica de programação, funções, listas, laços e manipulação do DOM.</p>
-      <p>Cada projeto abaixo tem um README no GitHub explicando o que faz, como funciona e o que ainda quero melhorar. Quando encontro um bug, corrijo e registro no repositório.</p>
+      <p class="lead">Comecei pelos fundamentos: lógica de programação, funções, listas, laços e manipulação do DOM. Em cada projeto procuro entender o que o código faz, testar e corrigir o que encontro de errado.</p>
+      <p class="lead">Procuro minha primeira oportunidade na área de desenvolvimento, onde eu possa aprender com um time e contribuir com o que já construí.</p>
+    </section>
+
+    <section id="habilidades">
+      <h2>Habilidades</h2>
+      <div class="groups">
+        <div>
+          <h3>Uso nos meus projetos</h3>
+          <p>Tecnologias que já apliquei em projetos publicados no GitHub.</p>
+          <ul class="tags">
+            <li>Python</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Git e GitHub</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Estudando agora</h3>
+          <p>Em aprendizado durante o curso e por conta própria.</p>
+          <ul class="tags tags--now">
+            <li>C#</li><li>.NET</li>
+          </ul>
+        </div>
+      </div>
+      <div class="shows">
+        <h3>O que meus projetos mostram</h3>
+        <ul>
+          <li><strong>Lógica de programação</strong>Sorteios sem repetição, controle de estoque e contadores.</li>
+          <li><strong>Manipulação do DOM</strong>Páginas que reagem a cliques e atualizam a tela.</li>
+          <li><strong>Validação de dados</strong>Tratamento de campos vazios, valores inválidos e limites.</li>
+          <li><strong>Documentação</strong>README em cada repositório, com funcionamento e próximos passos.</li>
+          <li><strong>Versionamento</strong>Commits com mensagens claras e correções registradas.</li>
+          <li><strong>Publicação online</strong>Sites no ar com GitHub Pages e Vercel.</li>
+        </ul>
+      </div>
     </section>
 
     <section id="projetos">
       <h2>Projetos</h2>
 
-      <article class="project">
+      <article class="project" data-link="github.com/LucasAMARAL141196/PraticandoCSharp">
+        <div>
+          <h3>Praticando C#</h3>
+          <p>Exercícios do curso de variáveis e tipos da Alura, com o código, a saída e o que aprendi em cada um.</p>
+          <small>C# e .NET, estudo em andamento</small>
+        </div>
+        <div class="links">
+          <a href="https://github.com/LucasAMARAL141196/PraticandoCSharp" target="_blank" rel="noopener">Código</a>
+        </div>
+      </article>
+
+      <article class="project" data-link="github.com/LucasAMARAL141196/jogo-do-amigo-secreto">
         <div>
           <h3>Jogo do Amigo Secreto</h3>
           <p>Cadastre os participantes e sorteie quem presenteia quem, sem que ninguém tire a si mesmo.</p>
@@ -133,7 +195,7 @@ estudante = {
         </div>
       </article>
 
-      <article class="project">
+      <article class="project" data-link="github.com/LucasAMARAL141196/projeto-ingresso">
         <div>
           <h3>e-Ticket</h3>
           <p>Compra de ingressos com estoque por setor e validação da quantidade escolhida.</p>
@@ -145,7 +207,7 @@ estudante = {
         </div>
       </article>
 
-      <article class="project">
+      <article class="project" data-link="github.com/LucasAMARAL141196/aluguel-de-jogos">
         <div>
           <h3>AluGames</h3>
           <p>Painel de aluguel de jogos de tabuleiro, com confirmação ao alugar e contador de jogos alugados.</p>
@@ -157,7 +219,7 @@ estudante = {
         </div>
       </article>
 
-      <article class="project">
+      <article class="project" data-link="github.com/LucasAMARAL141196/jogo-do-numero-secreto">
         <div>
           <h3>Jogo do Número Secreto</h3>
           <p>Adivinhe o número de 1 a 50 com dicas de maior ou menor, contador de tentativas e narração por voz.</p>
@@ -169,19 +231,19 @@ estudante = {
         </div>
       </article>
 
-      <article class="project">
+      <article class="project" data-link="github.com/LucasAMARAL141196/sorteador-numeros">
         <div>
           <h3>Sorteador de Números</h3>
           <p>Sorteia números sem repetição dentro de um intervalo escolhido pelo usuário.</p>
           <small>HTML, CSS e JavaScript</small>
         </div>
         <div class="links">
-          <!-- Quando publicar o site, adicione aqui: <a class="demo" href="LINK-DO-SITE" target="_blank" rel="noopener">Demo</a> -->
+          <a class="demo" href="https://lucasamaral141196.github.io/sorteador-numeros/" target="_blank" rel="noopener">Demo</a>
           <a href="https://github.com/LucasAMARAL141196/sorteador-numeros" target="_blank" rel="noopener">Código</a>
         </div>
       </article>
 
-      <article class="project">
+      <article class="project" data-link="github.com/LucasAMARAL141196/sabor-express">
         <div>
           <h3>Sabor Express</h3>
           <p>Aplicativo de terminal para cadastrar e listar restaurantes, com menu interativo.</p>
@@ -190,6 +252,25 @@ estudante = {
         <div class="links">
           <a href="https://github.com/LucasAMARAL141196/sabor-express" target="_blank" rel="noopener">Código</a>
         </div>
+      </article>
+    </section>
+
+    <section id="formacao">
+      <h2>Formação</h2>
+      <article class="edu">
+        <div>
+          <h3>Análise e Desenvolvimento de Sistemas</h3>
+          <!-- Adicione aqui o nome da sua instituição, por exemplo: <p>Nome da instituição</p> -->
+          <p>Curso superior de tecnologia, em andamento.</p>
+        </div>
+        <span class="when">4º período</span>
+      </article>
+      <article class="edu">
+        <div>
+          <h3>C# e .NET</h3>
+          <p>Estudo complementar, em andamento.</p>
+        </div>
+        <span class="when">Em andamento</span>
       </article>
     </section>
 
