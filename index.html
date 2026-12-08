@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfólio de Lucas Amaral, estudante de Análise e Desenvolvimento de Sistemas. Projetos em Python, HTML, CSS e JavaScript.">
+  <title>Lucas Amaral | Portfólio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💻%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #01080E;
+      --navy: #041832;
+      --blue: #1875E8;
+      --mint: #00F4BF;
+      --text: #E8EEF7;
+      --muted: #94A7C2;
+      --line: rgba(24, 117, 232, .35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: var(--text);
+      line-height: 1.6;
+      background: linear-gradient(180deg, var(--ink) 0%, var(--navy) 45%, var(--ink) 100%) fixed;
+      min-height: 100vh;
+    }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; border-radius: 4px; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 1.5rem; }
+
+    nav { padding: 1.5rem 0; }
+    nav .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .brand { font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 1.25rem; text-decoration: none; }
+    nav ul { display: flex; gap: 1.5rem; list-style: none; }
+    nav ul a { color: var(--muted); text-decoration: none; }
+    nav ul a:hover { color: var(--mint); }
+
+    .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 3rem; align-items: center; padding: 4rem 0 5rem; }
+    h1 { font-family: 'Chakra Petch', sans-serif; font-size: clamp(2.6rem, 7vw, 4.5rem); line-height: 1.05; margin-bottom: 1.25rem; }
+    .hero p { color: var(--muted); font-size: 1.15rem; max-width: 34rem; margin-bottom: 2rem; }
+    .btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: .85rem 1.5rem; border-radius: 12px; font-weight: 600; text-decoration: none; }
+    .btn--primary { background: var(--blue); box-shadow: 0 0 24px rgba(24, 117, 232, .45); }
+    .btn--ghost { border: 1px solid var(--mint); color: var(--mint); }
+    .btn:hover { filter: brightness(1.15); }
+
+    .code { background: rgba(255, 255, 255, .05); border: 1px solid var(--line); border-radius: 16px; padding: 1.5rem; overflow-x: auto; font-family: ui-monospace, Consolas, monospace; font-size: .95rem; line-height: 1.7; }
+    .code .k { color: var(--mint); }
+    .code .s { color: #8DB8FF; }
+    .code .c { color: var(--muted); }
+
+    section { padding: 3rem 0; border-top: 1px solid var(--line); }
+    h2 { font-family: 'Chakra Petch', sans-serif; font-size: 2rem; margin-bottom: 1.5rem; }
+    .about p { max-width: 40rem; color: var(--muted); font-size: 1.1rem; }
+    .about p + p { margin-top: 1rem; }
+
+    .project { display: grid; grid-template-columns: 1fr auto; gap: 1rem 2rem; align-items: center; padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
+    .project:first-of-type { padding-top: 0; }
+    .project h3 { font-family: 'Chakra Petch', sans-serif; font-size: 1.35rem; margin-bottom: .25rem; }
+    .project p { color: var(--muted); max-width: 36rem; }
+    .project small { display: block; margin-top: .5rem; color: var(--mint); font-size: .85rem; }
+    .links { display: flex; gap: .75rem; }
+    .links a { padding: .55rem 1.1rem; border-radius: 10px; border: 1px solid var(--blue); text-decoration: none; font-size: .95rem; white-space: nowrap; }
+    .links a.demo { background: var(--blue); }
+    .links a:hover { border-color: var(--mint); }
+
+    .contact ul { list-style: none; display: grid; gap: .75rem; font-size: 1.1rem; }
+    .contact a { color: var(--mint); }
+    footer { padding: 2.5rem 0; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); }
+
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; gap: 2rem; padding: 2rem 0 3rem; }
+      .project { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="wrap">
+      <a class="brand" href="#inicio">Lucas Amaral</a>
+      <ul>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="wrap" id="inicio">
+    <div class="hero">
+      <div>
+        <h1>Olá, sou o Lucas.</h1>
+        <p>Estudante de Análise e Desenvolvimento de Sistemas. Aprendo programação construindo jogos e ferramentas pequenas, do terminal ao navegador.</p>
+        <div class="btns">
+          <a class="btn btn--primary" href="#projetos">Ver projetos</a>
+          <a class="btn btn--ghost" href="https://github.com/LucasAMARAL141196" target="_blank" rel="noopener">Ver GitHub</a>
+        </div>
+      </div>
+      <pre class="code" aria-label="Resumo das tecnologias"><code><span class="c"># quem sou eu, em Python</span>
+estudante = {
+  <span class="s">"nome"</span>: <span class="s">"Lucas Amaral"</span>,
+  <span class="s">"curso"</span>: <span class="s">"ADS"</span>,
+  <span class="s">"tecnologias"</span>: [
+    <span class="s">"Python"</span>, <span class="s">"HTML"</span>,
+    <span class="s">"CSS"</span>, <span class="s">"JavaScript"</span>,
+    <span class="s">"Git e GitHub"</span>
+  ]
+}</code></pre>
+    </div>
+
+    <section class="about" id="sobre">
+      <h2>Sobre</h2>
+      <p>Estou no curso de Análise e Desenvolvimento de Sistemas e comecei pelos fundamentos: lógica de programação, funções, listas, laços e manipulação do DOM.</p>
+      <p>Cada projeto abaixo tem um README no GitHub explicando o que faz, como funciona e o que ainda quero melhorar. Quando encontro um bug, corrijo e registro no repositório.</p>
+    </section>
+
+    <section id="projetos">
+      <h2>Projetos</h2>
+
+      <article class="project">
+        <div>
+          <h3>Jogo do Amigo Secreto</h3>
+          <p>Cadastre os participantes e sorteie quem presenteia quem, sem que ninguém tire a si mesmo.</p>
+          <small>HTML, CSS e JavaScript</small>
+        </div>
+        <div class="links">
+          <a class="demo" href="https://lucasamaral141196.github.io/jogo-do-amigo-secreto/" target="_blank" rel="noopener">Demo</a>
+          <a href="https://github.com/LucasAMARAL141196/jogo-do-amigo-secreto" target="_blank" rel="noopener">Código</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div>
+          <h3>e-Ticket</h3>
+          <p>Compra de ingressos com estoque por setor e validação da quantidade escolhida.</p>
+          <small>HTML, CSS e JavaScript</small>
+        </div>
+        <div class="links">
+          <a class="demo" href="https://lucasamaral141196.github.io/projeto-ingresso/" target="_blank" rel="noopener">Demo</a>
+          <a href="https://github.com/LucasAMARAL141196/projeto-ingresso" target="_blank" rel="noopener">Código</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div>
+          <h3>AluGames</h3>
+          <p>Painel de aluguel de jogos de tabuleiro, com confirmação ao alugar e contador de jogos alugados.</p>
+          <small>HTML, CSS e JavaScript</small>
+        </div>
+        <div class="links">
+          <a class="demo" href="https://lucasamaral141196.github.io/aluguel-de-jogos/" target="_blank" rel="noopener">Demo</a>
+          <a href="https://github.com/LucasAMARAL141196/aluguel-de-jogos" target="_blank" rel="noopener">Código</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div>
+          <h3>Jogo do Número Secreto</h3>
+          <p>Adivinhe o número de 1 a 50 com dicas de maior ou menor, contador de tentativas e narração por voz.</p>
+          <small>HTML, CSS e JavaScript</small>
+        </div>
+        <div class="links">
+          <a class="demo" href="https://jogo-do-numero-secreto-iota-inky-36.vercel.app" target="_blank" rel="noopener">Demo</a>
+          <a href="https://github.com/LucasAMARAL141196/jogo-do-numero-secreto" target="_blank" rel="noopener">Código</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div>
+          <h3>Sorteador de Números</h3>
+          <p>Sorteia números sem repetição dentro de um intervalo escolhido pelo usuário.</p>
+          <small>HTML, CSS e JavaScript</small>
+        </div>
+        <div class="links">
+          <!-- Quando publicar o site, adicione aqui: <a class="demo" href="LINK-DO-SITE" target="_blank" rel="noopener">Demo</a> -->
+          <a href="https://github.com/LucasAMARAL141196/sorteador-numeros" target="_blank" rel="noopener">Código</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div>
+          <h3>Sabor Express</h3>
+          <p>Aplicativo de terminal para cadastrar e listar restaurantes, com menu interativo.</p>
+          <small>Python</small>
+        </div>
+        <div class="links">
+          <a href="https://github.com/LucasAMARAL141196/sabor-express" target="_blank" rel="noopener">Código</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="contact" id="contato">
+      <h2>Contato</h2>
+      <ul>
+        <li>Email: <a href="mailto:lucas.gilsonamaral@gmail.com">lucas.gilsonamaral@gmail.com</a></li>
+        <li>LinkedIn: <a href="https://www.linkedin.com/in/lucas-amaral-08112b35a" target="_blank" rel="noopener">lucas-amaral-08112b35a</a></li>
+        <li>GitHub: <a href="https://github.com/LucasAMARAL141196" target="_blank" rel="noopener">LucasAMARAL141196</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">Feito por Lucas Amaral com HTML, CSS e JavaScript.</div>
+  </footer>
+</body>
+</html>
