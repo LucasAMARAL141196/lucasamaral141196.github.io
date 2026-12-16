@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <a href="https://lucasamaral141196.github.io">🔗 <b>Acesse o portfólio</b></a>
+   <a href="https://lucasamaral141196.github.io">🔗 <b>Acesse o portfólio</b></a>
 </p>
 
 <p align="center">
